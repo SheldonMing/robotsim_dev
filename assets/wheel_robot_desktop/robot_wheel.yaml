@@ -1,0 +1,381 @@
+robot_name: robot_wheel
+links:
+  base_link:
+    mesh: base_link.STL
+    mass: 0.0
+    com: [0.0, 0.0, 0.0]
+    inertia: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  wheel_right_link:
+    mesh: wheel_right_link.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  wheel_left_link:
+    mesh: wheel_left_link.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  MID_360_link:
+    mesh: MID_360_link.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  mid-360_1_link:
+    mesh: MID_360_link.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Lift_and_lower_link:
+    mesh: Lift_and_lower_link.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Lift_and_lower_1_link:
+    mesh: Lift_and_lower_1_link.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  torso_link:
+    mesh: Torso.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  head_link:
+    mesh: head_link.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  eye_link:
+    mesh: eye_link.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Larm_base_link:
+    mesh: arm_base_link.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Larm_base_link_1:
+    mesh: link_1.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Larm_base_link_2:
+    mesh: link_2.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Larm_base_link_3:
+    mesh: link_3.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Larm_base_link_4:
+    mesh: link_4.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Larm_base_link_5:
+    mesh: link_5.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Larm_base_link_6:
+    mesh: link_6.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  LClamp_link:
+    mesh: Clamp.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Lfinger_link:
+    mesh: finger.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Lfinger_1_link:
+    mesh: finger.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Rarm_base_link:
+    mesh: arm_base_link.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Rarm_base_link_1:
+    mesh: link_1.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Rarm_base_link_2:
+    mesh: link_2.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Rarm_base_link_3:
+    mesh: link_3.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Rarm_base_link_4:
+    mesh: link_4.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Rarm_base_link_5:
+    mesh: link_5.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Rarm_base_link_6:
+    mesh: link_6.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  RClamp_link:
+    mesh: Clamp.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Rfinger_link:
+    mesh: finger.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+  Rfinger_1_link:
+    mesh: finger.STL
+    mass: 1.2
+    com: [0.02, 0.01, 0.0]
+    inertia: [0.01, 0.0, 0.0, 0.015, 0.0, 0.008]
+joints:
+  wheel_right_joint:
+    type: continuous
+    parent: base_link
+    child: wheel_right_link
+    origin:
+      xyz: [0.0, 0.2518, 0.0]
+      rpy: [1.5707, 0.0, 3.1415]
+  wheel_left_joint:
+    type: continuous
+    parent: base_link
+    child: wheel_left_link
+    origin:
+      xyz: [0.0, -0.2518, 0.0]
+      rpy: [1.5707, 0.0, 0.0]
+  mid-360_joint:
+    type: fixed
+    parent: base_link
+    child: MID_360_link
+    origin:
+      xyz: [0.252657803, 0.0, 0.207510102]
+      rpy: [-3.1415, -2.65574, 0.0]
+  mid-360_1_joint:
+    type: fixed
+    parent: base_link
+    child: mid-360_1_link
+    origin:
+      xyz: [-0.252657803, 0.0, 0.207510102]
+      rpy: [0.48447793, 0.0, -1.57079633]
+  Lift_and_lower_joint:
+    type: fixed
+    parent: base_link
+    child: Lift_and_lower_link
+    origin:
+      xyz: [-0.0225, 0.0, 0.077]
+      rpy: [1.57079633, 0.0, 1.57079633]
+  Lift_and_lower_1_joint:
+    type: prismatic
+    parent: Lift_and_lower_link
+    child: Lift_and_lower_1_link
+    origin:
+      xyz: [0.0, 0.325, 0]
+      rpy: [-1.5707, 1.5707, 0] 
+    limit: [0.0, 0.54]
+    axis: [0.0, 0, 1]
+  torso_joint:
+    type: revolute
+    parent: Lift_and_lower_1_link
+    child: torso_link
+    origin:
+      xyz: [0.0, 0.0, 0.075]
+      rpy: [1.5707, 0, -3.1415] 
+    limit: [-1.57079633, 1.57079633]
+  head_joint:
+    type: revolute
+    parent: torso_link
+    child: head_link
+    origin:
+      xyz: [0.0, 0.4045, 0.0]
+      rpy: [-1.57079633, 3.1415, 0.0]
+    limit: [-1.396263402, 4.537856055]
+  eye_joint:
+    type: revolute
+    parent: head_link
+    child: eye_link
+    origin:
+      xyz: [0.0, 0.0, 0.0825]
+      rpy: [-1.57079633, 0.0, 0.0]
+    limit: [-1.57079633, 1.57079633]
+  Larm_base_joint:
+    type: fixed
+    parent: torso_link
+    child: Larm_base_link
+    origin:
+      xyz: [-0.015, 0.340315309, 0.041]
+      rpy: [1.57079633, 0.0, 0.0]
+  Larm_base_joint_1:
+    type: revolute
+    parent: Larm_base_link
+    child: Larm_base_link_1
+    origin:
+      xyz: [0.0, 0.08275, 0.0]
+      rpy: [-1.57079633, -1.57079633, 0.0]
+    limit: [-1.396263402, 4.537856055]
+  Larm_base_joint_2:
+    type: revolute
+    parent: Larm_base_link_1
+    child: Larm_base_link_2
+    origin:
+      xyz: [0.0, 0.0, 0.047]
+      rpy: [0.0, -1.5708, 0.0]
+    limit: [-1.745329252, 1.745329252]
+  Larm_base_joint_3:
+    type: revolute
+    parent: Larm_base_link_2
+    child: Larm_base_link_3
+    origin:
+      xyz: [0.28326, -0.053746, 0.0]
+      rpy: [0.0, 0.0, -1.5708]
+    limit: [-1.57079633, 2.181661565]
+  Larm_base_joint_4:
+    type: revolute
+    parent: Larm_base_link_3
+    child: Larm_base_link_4
+    origin:
+      xyz: [0.1021298, 0.043665, 0.0]
+      rpy: [0.0, 1.5708, 0.0]
+    limit: [-1.57079633, 1.57079633]
+  Larm_base_joint_5:
+    type: revolute
+    parent: Larm_base_link_4
+    child: Larm_base_link_5
+    origin:
+      xyz: [0.0, 0.0, 0.1455]
+      rpy: [0.0, -1.5708, 0.0]
+    limit: [-1.57079633, 1.57079633]
+  Larm_base_joint_6:
+    type: revolute
+    parent: Larm_base_link_5
+    child: Larm_base_link_6
+    origin:
+      xyz: [0.082, 0.0, 0.0]
+      rpy: [0, 1.5708, 0]
+    limit: [-2.967059, 2.967059]
+  LClamp_joint:
+    type: fixed
+    parent: Larm_base_link_6
+    child: LClamp_link
+    origin:
+      xyz: [0.0, 0, 0.0]
+      rpy: [0, 0, 3.1415] 
+  LFinger_joint:
+    type: prismatic
+    parent: LClamp_link
+    child: Lfinger_link
+    origin:
+      xyz: [0.0, 0.012,0.066]
+      rpy: [1.5707, 0, 0] 
+    limit: [-0.05, 0]
+    axis: [0.0, 0, 1]
+  LFinger_1_joint:
+    type: prismatic
+    parent: LClamp_link
+    child: Lfinger_1_link
+    origin:
+      xyz: [0.0, -0.012,0.066]
+      rpy: [-1.5707, 3.1415, 0] 
+    limit: [-0.05, 0]
+    axis: [0.0, 0, 1]
+  Rarm_base_joint:
+    type: fixed
+    parent: torso_link
+    child: Rarm_base_link
+    origin:
+      xyz: [-0.015, 0.340315309, -0.041]
+      rpy: [-1.57079633, 0.0, 3.1415]
+  Rarm_base_joint_1:
+    type: revolute
+    parent: Rarm_base_link
+    child: Rarm_base_link_1
+    origin:
+      xyz: [0.0, 0.08275, 0.0]
+      rpy: [-1.57079633, 1.57079633, 0.0]
+    limit: [-4.537856055, 1.396263402]
+  Rarm_base_joint_2:
+    type: revolute
+    parent: Rarm_base_link_1
+    child: Rarm_base_link_2
+    origin:
+      xyz: [0.0, 0.0, 0.047]
+      rpy: [0.0, -1.5708, 0.0]
+    limit: [-1.745329252, 1.745329252]
+  Rarm_base_joint_3:
+    type: revolute
+    parent: Rarm_base_link_2
+    child: Rarm_base_link_3
+    origin:
+      xyz: [0.28326, -0.053746, 0.0]
+      rpy: [0.0, 0.0, -1.5708]
+    limit: [-1.57079633, 2.181661565]
+  Rarm_base_joint_4:
+    type: revolute
+    parent: Rarm_base_link_3
+    child: Rarm_base_link_4
+    origin:
+      xyz: [0.1021298, 0.043665, 0.0]
+      rpy: [0.0, 1.5708, 0.0]
+    limit: [-1.57079633, 1.57079633]
+  Rarm_base_joint_5:
+    type: revolute
+    parent: Rarm_base_link_4
+    child: Rarm_base_link_5
+    origin:
+      xyz: [0.0, 0.0, 0.1455]
+      rpy: [0.0, -1.5708, 0.0]
+    limit: [-1.57079633, 1.57079633]
+  Rarm_base_joint_6:
+    type: revolute
+    parent: Rarm_base_link_5
+    child: Rarm_base_link_6
+    origin:
+      xyz: [0.082, 0.0, 0.0]
+      rpy: [0.0, 1.5708, 0.0]
+    limit: [-2.967059, 2.967059]
+  RClamp_joint:
+    type: fixed
+    parent: Rarm_base_link_6
+    child: RClamp_link
+    origin:
+      xyz: [0.0, 0, 0.0]
+      rpy: [0, 0, 0] 
+  RFinger_joint:
+    type: prismatic
+    parent: RClamp_link
+    child: Rfinger_link
+    origin:
+      xyz: [0.0, 0.012,0.066]
+      rpy: [1.5707, 0, 0] 
+    limit: [-0.05, 0]
+    axis: [0.0, 0, 1]
+  RFinger_1_joint:
+    type: prismatic
+    parent: RClamp_link
+    child: Rfinger_1_link
+    origin:
+      xyz: [0.0, -0.012,0.066]
+      rpy: [-1.5707, 3.1415, 0] 
+    limit: [-0.05, 0]
+    axis: [0.0, 0, 1]

@@ -1,0 +1,104 @@
+data/
+data18/
+real_robot_data/
+trajectory_records/
+real_data/
+logs/
+tests/saved_color_images
+# https://github.com/github/gitignore/blob/da00310ccba9de9a988cc973ef5238ad2c1460e9/Python.gitignore
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+build-deb/
+_version.py
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*,cover
+.hypothesis/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+
+# Sphinx documentation
+doc/_build/
+
+# PyBuilder
+target/
+
+# IDEs
+.vscode/
+
+*.dbc
+
+\.project
+
+\.pydevproject
+
+*.kdev4
+*.kate-swp
+pid_traj.csv
+*.csv
+
+*.log
+__pycache__
+*.pyc
+xml_output
+utils/data_prepare/image
+nohup.out
+*.jpg
+*.png
+real_robot_paomo_data
+*.mp4
+tests/model/*.pkl
+*.pkl
+
+# Python 虚拟环境与本地 wheel 缓存
+.venv/
+.wheels/
+
+# Windows 附加的 ADS 元数据文件
+*:Zone.Identifier

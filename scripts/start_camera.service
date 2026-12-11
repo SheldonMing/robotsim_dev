@@ -1,0 +1,13 @@
+[Unit]
+Description=Start Camera Service
+After=network.target
+
+[Service]
+Type=forking
+User=user
+WorkingDirectory=/opt/project/robosim/scripts
+ExecStart=/bin/bash -c '/opt/project/robosim/scripts/start_camera.sh'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

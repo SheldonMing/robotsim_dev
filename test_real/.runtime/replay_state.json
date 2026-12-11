@@ -1,0 +1,11 @@
+{
+  "running": true,
+  "paused": false,
+  "pid": 151801,
+  "dataset": "/opt/project/robosim/real_robot_data/pick_up_cup_30",
+  "episode": 0,
+  "load_done": 193,
+  "load_total": 193,
+  "play_index": 183,
+  "play_total": 193
+}

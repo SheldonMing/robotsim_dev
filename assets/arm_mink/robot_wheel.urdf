@@ -1,0 +1,560 @@
+<?xml version="1.0" ?>
+<robot name="robot_wheel">
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="base_link.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="base_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+  <link name="wheel_right_link">
+    <visual>
+      <geometry>
+        <mesh filename="wheel_right_link.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="wheel_right_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="wheel_left_link">
+    <visual>
+      <geometry>
+        <mesh filename="wheel_left_link.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="wheel_left_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="mid-360_link">
+    <visual>
+      <geometry>
+        <mesh filename="mid-360_link.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="mid-360_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="mid-360_1_link">
+    <visual>
+      <geometry>
+        <mesh filename="mid-360_link.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="mid-360_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Lift_and_lower_link">
+    <visual>
+      <geometry>
+        <mesh filename="Lift_and_lower_link.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="Lift_and_lower_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Lift_and_lower_1_link">
+    <visual>
+      <geometry>
+        <mesh filename="Lift_and_lower_1_link.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="Lift_and_lower_1_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="torso_link">
+    <visual>
+      <geometry>
+        <mesh filename="torso.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="torso.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="head_link">
+    <visual>
+      <geometry>
+        <mesh filename="head_link.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="head_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="eye_link">
+    <visual>
+      <geometry>
+        <mesh filename="eye_link.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="eye_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Larm_base_link">
+    <visual>
+      <geometry>
+        <mesh filename="arm_base_link.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="arm_base_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Larm_base_link_1">
+    <visual>
+      <geometry>
+        <mesh filename="link_1.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="link_1.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Larm_base_link_2">
+    <visual>
+      <geometry>
+        <mesh filename="link_2.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="link_2.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Larm_base_link_3">
+    <visual>
+      <geometry>
+        <mesh filename="link_3.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="link_3.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Larm_base_link_4">
+    <visual>
+      <geometry>
+        <mesh filename="link_4.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="link_4.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Larm_base_link_5">
+    <visual>
+      <geometry>
+        <mesh filename="link_5.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="link_5.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Larm_base_link_6">
+    <visual>
+      <geometry>
+        <mesh filename="link_6.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="link_6.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Rarm_base_link">
+    <visual>
+      <geometry>
+        <mesh filename="arm_base_link.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="arm_base_link.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Rarm_base_link_1">
+    <visual>
+      <geometry>
+        <mesh filename="link_1.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="link_1.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Rarm_base_link_2">
+    <visual>
+      <geometry>
+        <mesh filename="link_2.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="link_2.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Rarm_base_link_3">
+    <visual>
+      <geometry>
+        <mesh filename="link_3.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="link_3.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Rarm_base_link_4">
+    <visual>
+      <geometry>
+        <mesh filename="link_4.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="link_4.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Rarm_base_link_5">
+    <visual>
+      <geometry>
+        <mesh filename="link_5.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="link_5.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <link name="Rarm_base_link_6">
+    <visual>
+      <geometry>
+        <mesh filename="link_6.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="link_6.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.2"/>
+      <origin xyz="0.02 0.01 0" rpy="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+  <joint name="wheel_right_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_right_link"/>
+    <origin xyz="0 0.2518 0" rpy="1.5707 0 3.1415"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="wheel_left_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_left_link"/>
+    <origin xyz="0 -0.2518 0" rpy="1.5707 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <joint name="mid-360_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="mid-360_link"/>
+    <origin xyz="0.252657803 0 0.207510102" rpy="-3.1415 -2.65574 0"/>
+  </joint>
+  <joint name="mid-360_1_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="mid-360_1_link"/>
+    <origin xyz="-0.252657803 0 0.207510102" rpy="0.48447793 0 -1.57079633"/>
+  </joint>
+  <joint name="Lift_and_lower_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="Lift_and_lower_link"/>
+    <origin xyz="-0.0225 0 0.077" rpy="1.57079633 0 1.57079633"/>
+  </joint>
+  <joint name="Lift_and_lower_1_joint" type="prismatic">
+    <parent link="Lift_and_lower_link"/>
+    <child link="Lift_and_lower_1_link"/>
+    <origin xyz="0 0.325 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="0.54" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="torso_joint" type="revolute">
+    <parent link="Lift_and_lower_1_link"/>
+    <child link="torso_link"/>
+    <origin xyz="0 0.075 0" rpy="0 -1.57079633 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="head_joint" type="revolute">
+    <parent link="torso_link"/>
+    <child link="head_link"/>
+    <origin xyz="0 0.4045 0" rpy="-1.57079633 3.1415 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="eye_joint" type="revolute">
+    <parent link="head_link"/>
+    <child link="eye_link"/>
+    <origin xyz="0 0 0.0825" rpy="-1.57079633 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="Larm_base_joint" type="fixed">
+    <parent link="torso_link"/>
+    <child link="Larm_base_link"/>
+    <origin xyz="-0.015 0.340315309 0.041" rpy="1.57079633 0 0"/>
+  </joint>
+  <joint name="Larm_base_joint_1" type="revolute">
+    <parent link="Larm_base_link"/>
+    <child link="Larm_base_link_1"/>
+    <origin xyz="0 0.08275 0" rpy="-1.57079633 -1.57079633 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="Larm_base_joint_2" type="revolute">
+    <parent link="Larm_base_link_1"/>
+    <child link="Larm_base_link_2"/>
+    <origin xyz="0 0 0.047" rpy="0 -1.5708 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="Larm_base_joint_3" type="revolute">
+    <parent link="Larm_base_link_2"/>
+    <child link="Larm_base_link_3"/>
+    <origin xyz="0.28326 -0.053746 0" rpy="0 0 -1.5708"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="Larm_base_joint_4" type="revolute">
+    <parent link="Larm_base_link_3"/>
+    <child link="Larm_base_link_4"/>
+    <origin xyz="0.1021298 0.043665 0" rpy="0 1.5708 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="Larm_base_joint_5" type="revolute">
+    <parent link="Larm_base_link_4"/>
+    <child link="Larm_base_link_5"/>
+    <origin xyz="0 0 0.1455" rpy="0 -1.5708 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="Larm_base_joint_6" type="revolute">
+    <parent link="Larm_base_link_5"/>
+    <child link="Larm_base_link_6"/>
+    <origin xyz="0.082 0 0" rpy="0 1.5708 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="Rarm_base_joint" type="fixed">
+    <parent link="torso_link"/>
+    <child link="Rarm_base_link"/>
+    <origin xyz="-0.015 0.340315309 -0.041" rpy="-1.57079633 0 3.1415"/>
+  </joint>
+  <joint name="Rarm_base_joint_1" type="revolute">
+    <parent link="Rarm_base_link"/>
+    <child link="Rarm_base_link_1"/>
+    <origin xyz="0 0.08275 0" rpy="-1.57079633 1.57079633 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="Rarm_base_joint_2" type="revolute">
+    <parent link="Rarm_base_link_1"/>
+    <child link="Rarm_base_link_2"/>
+    <origin xyz="0 0 0.047" rpy="0 -1.5708 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="Rarm_base_joint_3" type="revolute">
+    <parent link="Rarm_base_link_2"/>
+    <child link="Rarm_base_link_3"/>
+    <origin xyz="0.28326 -0.053746 0" rpy="0 0 -1.5708"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="Rarm_base_joint_4" type="revolute">
+    <parent link="Rarm_base_link_3"/>
+    <child link="Rarm_base_link_4"/>
+    <origin xyz="0.1021298 0.043665 0" rpy="0 1.5708 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="Rarm_base_joint_5" type="revolute">
+    <parent link="Rarm_base_link_4"/>
+    <child link="Rarm_base_link_5"/>
+    <origin xyz="0 0 0.1455" rpy="0 -1.5708 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+  <joint name="Rarm_base_joint_6" type="revolute">
+    <parent link="Rarm_base_link_5"/>
+    <child link="Rarm_base_link_6"/>
+    <origin xyz="0.082 0 0" rpy="0 1.5708 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57079633" upper="1.57079633" effort="0" velocity="7.853981633974483"/>
+  </joint>
+</robot>

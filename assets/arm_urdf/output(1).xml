@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<mujoco model="1urdf1.0.SLDASM">
+  <asset>
+    <mesh name="base_link.STL" file="base_link.STL"/>
+    <mesh name="link_1.STL" file="link_1.STL"/>
+    <mesh name="link_2.STL" file="link_2.STL"/>
+    <mesh name="link_3.STL" file="link_3.STL"/>
+    <mesh name="link_4.STL" file="link_4.STL"/>
+    <mesh name="link_5.STL" file="link_5.STL"/>
+    <mesh name="link_6.STL" file="link_6.STL"/>
+  </asset>
+  <worldbody>
+    <body name="base_link">
+      <geom type="mesh" mesh="base_link.STL"/>
+      <body name="link_1">
+        <geom type="mesh" mesh="link_1.STL"/>
+        <joint name="joint_1" type="hinge" axis="0 0 1" pos="0 0 0.08275"/>
+        <body name="link_2">
+          <geom type="mesh" mesh="link_2.STL"/>
+          <joint name="joint_2" type="hinge" axis="0 0 1" pos="0 0 0.047"/>
+          <body name="link_3">
+            <geom type="mesh" mesh="link_3.STL"/>
+            <joint name="joint_3" type="hinge" axis="0 0 1" pos="0.28326 -0.053746 0"/>
+            <body name="link_4">
+              <geom type="mesh" mesh="link_4.STL"/>
+              <joint name="joint_4" type="hinge" axis="0 0 1" pos="0.24763 0.043665 0"/>
+              <body name="link_5">
+                <geom type="mesh" mesh="link_5.STL"/>
+                <joint name="joint_5" type="hinge" axis="0 0 1" pos="0 0 0"/>
+                <body name="link_6">
+                  <geom type="mesh" mesh="link_6.STL"/>
+                  <joint name="joint_6" type="hinge" axis="0 0 1" pos="0.0 0 0"/>
+                  <body name="flange_link"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

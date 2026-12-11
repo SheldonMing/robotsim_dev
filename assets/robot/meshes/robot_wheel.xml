@@ -1,0 +1,240 @@
+<mujoco model="robot_wheel">
+  <default>
+    <default class="robot">
+      <default class="visual">
+        <geom contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom contype="0" conaffinity="1" group="3" />
+      </default>
+    </default>
+    <default class="floor">
+      <geom type="plane" size="0 0 0.05" material="groundplane" />
+    </default>
+  </default>
+
+  <compiler angle="radian" meshdir="." balanceinertia="true" />
+
+  <visual>
+    <global offwidth="3840" offheight="2160" />
+  </visual>
+
+  <worldbody>
+    <body name="ground_camera_mount" pos="1.5 0 1.0">
+      <!-- 朝向机器人 base_link -->
+        <camera name="ground_cam" pos="0 0 0" quat="0.707 0 0.707 0"/>
+    </body>
+    <body name="base_link" childclass="robot" pos="0 0 0.0691">
+      <geom name="base_link_collision" type="mesh" mesh="collision_base_link" class="collision" />
+      <geom name="base_link_visual" type="mesh" mesh="base_link_base_link" material="default_material" class="visual" />
+      <body name="wheel_right_link" pos="0 0.2518 0" quat="0 0 0.7071 0.7071">
+        <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+        <joint name="wheel_right_joint" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+        <geom name="wheel_right_link_collision" type="mesh" mesh="collision_wheel_right_link" class="collision" />
+        <geom name="wheel_right_link_visual" type="mesh" mesh="wheel_right_link_wheel_right_link" material="default_material" class="visual" />
+      </body>
+      <body name="wheel_left_link" pos="0 -0.2518 0" quat="0.7071 0.7071 0 0">
+        <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+        <joint name="wheel_left__joint" type="hinge" axis="0 0 1" />
+        <geom name="wheel_left_link_collision" type="mesh" mesh="collision_wheel_left_link" class="collision" />
+        <geom name="wheel_left_link_visual" type="mesh" mesh="wheel_left_link_wheel_left_link" material="default_material" class="visual" />
+      </body>
+      <body name="mid-360_link" pos="0.252657803 0 0.207510102" quat="0 -0.2405 0 -0.9706">
+        <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+        <geom name="mid-360_link_collision" type="mesh" mesh="collision_mid-360_link" class="collision" />
+        <geom name="mid-360_link_visual" type="mesh" mesh="mid-360_link_mid-360_link" material="default_material" class="visual" />
+      </body>
+      <body name="mid-360_1_link" pos="-0.252657803 0 0.207510102" quat="0.6865 0.1696 -0.1696 -0.6865">
+        <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+        <geom name="mid-360_1_link_collision" type="mesh" mesh="collision_mid-360_link" class="collision" />
+        <geom name="mid-360_1_link_visual" type="mesh" mesh="mid-360_1_link_mid-360_link" material="default_material" class="visual" />
+      </body>
+      <body name="Lift_and_lower_link" pos="-0.0225 0 0.077" quat="0.5 0.5 0.5 0.5">
+        <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+        <geom name="Lift_and_lower_link_collision" type="mesh" mesh="collision_Lift_and_lower_link" class="collision" />
+        <geom name="Lift_and_lower_link_visual" type="mesh" mesh="Lift_and_lower_link_Lift_and_lower_link" material="default_material" class="visual" />
+        <body name="Lift_and_lower_1_link" pos="0 0.325 0">
+          <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+          <joint name="Lift_and_lower_1_joint" type="slide" range="0 0.54" axis="0 1 0" />
+          <geom name="Lift_and_lower_1_link_collision" type="mesh" mesh="collision_Lift_and_lower_1_link" class="collision" />
+          <geom name="Lift_and_lower_1_link_visual" type="mesh" mesh="Lift_and_lower_1_link_Lift_and_lower_1_link" material="default_material" class="visual" />
+          <body name="torso_link" pos="0 0.075 0" quat="0.7071 0 -0.7071 0">
+            <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+            <joint name="torso_joint" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+            <geom name="torso_link_collision" type="mesh" mesh="collision_torso" class="collision" />
+            <geom name="torso_link_visual" type="mesh" mesh="torso_link_torso" material="default_material" class="visual" />
+            <body name="head_link" pos="0 0.4045 0" quat="0 0 0.7071 0.7071">
+              <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+              <joint name="head_joint" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+              <geom name="head_link_collision" type="mesh" mesh="collision_head_link" class="collision" />
+              <geom name="head_link_visual" type="mesh" mesh="head_link_head_link" material="default_material" class="visual" />
+              <body name="eye_link" pos="0 0 0.0825" quat="0.7071 -0.7071 0 0">
+                <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                <joint name="eye_joint" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                <geom name="eye_link_collision" type="mesh" mesh="collision_eye_link" class="collision" />
+                <geom name="eye_link_visual" type="mesh" mesh="eye_link_eye_link" material="default_material" class="visual" />
+              </body>
+            </body>
+            <body name="Larm_base_link" pos="-0.015 0.340315309 0.041" quat="0.7071 0.7071 0 0">
+              <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+              <geom name="Larm_base_link_collision" type="mesh" mesh="collision_arm_base_link" class="collision" />
+              <geom name="Larm_base_link_visual" type="mesh" mesh="Larm_base_link_arm_base_link" material="default_material" class="visual" />
+              <body name="Larm_base_link_1" pos="0 0.08275 0" quat="0.5 -0.5 -0.5 -0.5">
+                <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                <joint name="Larm_base_joint_1" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                <geom name="Larm_base_link_1_collision" type="mesh" mesh="collision_link_1" class="collision" />
+                <geom name="Larm_base_link_1_visual" type="mesh" mesh="Larm_base_link_1_link_1" material="default_material" class="visual" />
+                <body name="Larm_base_link_2" pos="0 0 0.047" quat="0.7071 0 -0.7071 0">
+                  <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                  <joint name="Larm_base_joint_2" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                  <geom name="Larm_base_link_2_collision" type="mesh" mesh="collision_link_2" class="collision" />
+                  <geom name="Larm_base_link_2_visual" type="mesh" mesh="Larm_base_link_2_link_2" material="default_material" class="visual" />
+                  <body name="Larm_base_link_3" pos="0.28326 -0.053746 0" quat="0.7071 0 0 -0.7071">
+                    <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                    <joint name="Larm_base_joint_3" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                    <geom name="Larm_base_link_3_collision" type="mesh" mesh="collision_link_3" class="collision" />
+                    <geom name="Larm_base_link_3_visual" type="mesh" mesh="Larm_base_link_3_link_3" material="default_material" class="visual" />
+                    <body name="Larm_base_link_4" pos="0.1021298 0.043665 0" quat="0.7071 0 0.7071 0">
+                      <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                      <joint name="Larm_base_joint_4" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                      <geom name="Larm_base_link_4_collision" type="mesh" mesh="collision_link_4" class="collision" />
+                      <geom name="Larm_base_link_4_visual" type="mesh" mesh="Larm_base_link_4_link_4" material="default_material" class="visual" />
+                      <body name="Larm_base_link_5" pos="0 0 0.1455" quat="0.7071 0 -0.7071 0">
+                        <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                        <joint name="Larm_base_joint_5" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                        <geom name="Larm_base_link_5_collision" type="mesh" mesh="collision_link_5" class="collision" />
+                        <geom name="Larm_base_link_5_visual" type="mesh" mesh="Larm_base_link_5_link_5" material="default_material" class="visual" />
+                        <body name="Larm_base_link_6" pos="0.082 0 0" quat="0.7071 0 0.7071 0">
+                          <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                          <joint name="Larm_base_joint_6" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                          <geom name="Larm_base_link_6_collision" type="mesh" mesh="collision_link_6" class="collision" />
+                          <geom name="Larm_base_link_6_visual" type="mesh" mesh="Larm_base_link_6_link_6" material="default_material" class="visual" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="Rarm_base_link" pos="-0.015 0.340315309 -0.041" quat="0 0 -0.7071 0.7071">
+              <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+              <geom name="Rarm_base_link_collision" type="mesh" mesh="collision_arm_base_link" class="collision" />
+              <geom name="Rarm_base_link_visual" type="mesh" mesh="Rarm_base_link_arm_base_link" material="default_material" class="visual" />
+              <body name="Rarm_base_link_1" pos="0 0.08275 0" quat="0.5 -0.5 0.5 0.5">
+                <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                <joint name="Rarm_base_joint_1" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                <geom name="Rarm_base_link_1_collision" type="mesh" mesh="collision_link_1" class="collision" />
+                <geom name="Rarm_base_link_1_visual" type="mesh" mesh="Rarm_base_link_1_link_1" material="default_material" class="visual" />
+                <body name="Rarm_base_link_2" pos="0 0 0.047" quat="0.7071 0 -0.7071 0">
+                  <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                  <joint name="Rarm_base_joint_2" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                  <geom name="Rarm_base_link_2_collision" type="mesh" mesh="collision_link_2" class="collision" />
+                  <geom name="Rarm_base_link_2_visual" type="mesh" mesh="Rarm_base_link_2_link_2" material="default_material" class="visual" />
+                  <body name="Rarm_base_link_3" pos="0.28326 -0.053746 0" quat="0.7071 0 0 -0.7071">
+                    <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                    <joint name="Rarm_base_joint_3" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                    <geom name="Rarm_base_link_3_collision" type="mesh" mesh="collision_link_3" class="collision" />
+                    <geom name="Rarm_base_link_3_visual" type="mesh" mesh="Rarm_base_link_3_link_3" material="default_material" class="visual" />
+                    <body name="Rarm_base_link_4" pos="0.1021298 0.043665 0" quat="0.7071 0 0.7071 0">
+                      <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                      <joint name="Rarm_base_joint_4" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                      <geom name="Rarm_base_link_4_collision" type="mesh" mesh="collision_link_4" class="collision" />
+                      <geom name="Rarm_base_link_4_visual" type="mesh" mesh="Rarm_base_link_4_link_4" material="default_material" class="visual" />
+                      <body name="Rarm_base_link_5" pos="0 0 0.1455" quat="0.7071 0 -0.7071 0">
+                        <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                        <joint name="Rarm_base_joint_5" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                        <geom name="Rarm_base_link_5_collision" type="mesh" mesh="collision_link_5" class="collision" />
+                        <geom name="Rarm_base_link_5_visual" type="mesh" mesh="Rarm_base_link_5_link_5" material="default_material" class="visual" />
+                        <body name="Rarm_base_link_6" pos="0.082 0 0" quat="0.7071 0 0.7071 0">
+                          <inertial pos="0.02 0.01 0" mass="1.2" diaginertia="0.01 0.015 0.008" />
+                          <joint name="Rarm_base_joint_6" type="hinge" range="-1.57079633 1.57079633" axis="0 0 1" />
+                          <geom name="Rarm_base_link_6_collision" type="mesh" mesh="collision_link_6" class="collision" />
+                          <geom name="Rarm_base_link_6_visual" type="mesh" mesh="Rarm_base_link_6_link_6" material="default_material" class="visual" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <freejoint name="floating_base" />
+    </body>
+    <light pos="0 0 2." dir="0 0 -1" directional="true" />
+    <geom name="floor" class="floor" size="0 0 0.05" />
+  </worldbody>
+
+  <asset>
+    <material name="default_material" rgba="0.7 0.7 0.7 1" />
+    <mesh name="collision_base_link" file="meshes/base_link.STL" />
+    <mesh name="base_link_base_link" file="meshes/base_link.STL" />
+    <mesh name="collision_wheel_right_link" file="meshes/wheel_right_link.STL" />
+    <mesh name="wheel_right_link_wheel_right_link" file="meshes/wheel_right_link.STL" />
+    <mesh name="collision_wheel_left_link" file="meshes/wheel_left_link.STL" />
+    <mesh name="wheel_left_link_wheel_left_link" file="meshes/wheel_left_link.STL" />
+    <mesh name="collision_mid-360_link" file="meshes/mid-360_link.STL" />
+    <mesh name="mid-360_link_mid-360_link" file="meshes/mid-360_link.STL" />
+    <mesh name="mid-360_1_link_mid-360_link" file="meshes/mid-360_link.STL" />
+    <mesh name="collision_Lift_and_lower_link" file="meshes/Lift_and_lower_link.STL" />
+    <mesh name="Lift_and_lower_link_Lift_and_lower_link" file="meshes/Lift_and_lower_link.STL" />
+    <mesh name="collision_Lift_and_lower_1_link" file="meshes/Lift_and_lower_1_link.STL" />
+    <mesh name="Lift_and_lower_1_link_Lift_and_lower_1_link" file="meshes/Lift_and_lower_1_link.STL" />
+    <mesh name="collision_torso" file="meshes/torso.STL" />
+    <mesh name="torso_link_torso" file="meshes/torso.STL" />
+    <mesh name="collision_head_link" file="meshes/head_link.STL" />
+    <mesh name="head_link_head_link" file="meshes/head_link.STL" />
+    <mesh name="collision_eye_link" file="meshes/eye_link.STL" />
+    <mesh name="eye_link_eye_link" file="meshes/eye_link.STL" />
+    <mesh name="collision_arm_base_link" file="meshes/arm_base_link.STL" />
+    <mesh name="Larm_base_link_arm_base_link" file="meshes/arm_base_link.STL" />
+    <mesh name="collision_link_1" file="meshes/link_1.STL" />
+    <mesh name="Larm_base_link_1_link_1" file="meshes/link_1.STL" />
+    <mesh name="collision_link_2" file="meshes/link_2.STL" />
+    <mesh name="Larm_base_link_2_link_2" file="meshes/link_2.STL" />
+    <mesh name="collision_link_3" file="meshes/link_3.STL" />
+    <mesh name="Larm_base_link_3_link_3" file="meshes/link_3.STL" />
+    <mesh name="collision_link_4" file="meshes/link_4.STL" />
+    <mesh name="Larm_base_link_4_link_4" file="meshes/link_4.STL" />
+    <mesh name="collision_link_5" file="meshes/link_5.STL" />
+    <mesh name="Larm_base_link_5_link_5" file="meshes/link_5.STL" />
+    <mesh name="collision_link_6" file="meshes/link_6.STL" />
+    <mesh name="Larm_base_link_6_link_6" file="meshes/link_6.STL" />
+    <mesh name="Rarm_base_link_arm_base_link" file="meshes/arm_base_link.STL" />
+    <mesh name="Rarm_base_link_1_link_1" file="meshes/link_1.STL" />
+    <mesh name="Rarm_base_link_2_link_2" file="meshes/link_2.STL" />
+    <mesh name="Rarm_base_link_3_link_3" file="meshes/link_3.STL" />
+    <mesh name="Rarm_base_link_4_link_4" file="meshes/link_4.STL" />
+    <mesh name="Rarm_base_link_5_link_5" file="meshes/link_5.STL" />
+    <mesh name="Rarm_base_link_6_link_6" file="meshes/link_6.STL" />
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+  </asset>
+
+  <actuator>
+    <motor name="wheel_right_joint" joint="wheel_right_joint" />
+    <motor name="wheel_left__joint" joint="wheel_left__joint" />
+    <motor name="Lift_and_lower_1_joint" joint="Lift_and_lower_1_joint" />
+    <motor name="torso_joint" joint="torso_joint" />
+    <motor name="head_joint" joint="head_joint" />
+    <motor name="eye_joint" joint="eye_joint" />
+    <motor name="Larm_base_joint_1" joint="Larm_base_joint_1" />
+    <motor name="Larm_base_joint_2" joint="Larm_base_joint_2" />
+    <motor name="Larm_base_joint_3" joint="Larm_base_joint_3" />
+    <motor name="Larm_base_joint_4" joint="Larm_base_joint_4" />
+    <motor name="Larm_base_joint_5" joint="Larm_base_joint_5" />
+    <motor name="Larm_base_joint_6" joint="Larm_base_joint_6" />
+    <motor name="Rarm_base_joint_1" joint="Rarm_base_joint_1" />
+    <motor name="Rarm_base_joint_2" joint="Rarm_base_joint_2" />
+    <motor name="Rarm_base_joint_3" joint="Rarm_base_joint_3" />
+    <motor name="Rarm_base_joint_4" joint="Rarm_base_joint_4" />
+    <motor name="Rarm_base_joint_5" joint="Rarm_base_joint_5" />
+    <motor name="Rarm_base_joint_6" joint="Rarm_base_joint_6" />
+  </actuator>
+
+  <visual>
+    <rgba haze="0.15 0.25 0.35 1" />
+  </visual>
+</mujoco>

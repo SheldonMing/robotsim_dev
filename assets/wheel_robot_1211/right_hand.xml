@@ -1,0 +1,197 @@
+<mujoco model="robot_wheel">
+  <compiler angle="radian"/>
+  <default>
+    <default class="robot">
+      <joint damping="100" armature="0.01" frictionloss="0.01"/>
+      <default class="visual">
+        <geom contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom contype="0" conaffinity="1" group="3" />
+      </default>
+    </default>
+    <default class="floor">
+      <geom type="plane" size="0 0 0.05" material="groundplane" />
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="wheel_right_link" file="wheel_right_link.STL"/>
+    <mesh name="wheel_left_link" file="wheel_left_link.STL"/>
+    <mesh name="MID_360_link" file="MID_360_link.STL"/>
+    <mesh name="Lift_and_lower_link" file="Lift_and_lower_link.STL"/>
+    <mesh name="Lift_and_lower_1_link" file="Lift_and_lower_1_link.STL"/>
+    <mesh name="Torso" file="Torso.STL"/>
+    <mesh name="head_link" file="head_link.STL"/>
+    <mesh name="eye_link" file="eye_link.STL"/>
+    <mesh name="arm_base_link" file="arm_base_link.STL"/>
+    <mesh name="link_1" file="link_1.STL"/>
+    <mesh name="link_2" file="link_2.STL"/>
+    <mesh name="link_3" file="link_3.STL"/>
+    <mesh name="link_4" file="link_4.STL"/>
+    <mesh name="link_5" file="link_5.STL"/>
+    <mesh name="link_6" file="link_6.STL"/>
+    <mesh name="Clamp" file="Clamp.STL"/>
+    <mesh name="finger" file="finger.STL"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+  </asset>
+
+  <worldbody>
+  <body name="ground_camera_mount" pos="1.5 0 1.0">
+      <!-- 朝向机器人 base_link -->
+      <camera name="ground_cam" pos="0 0 0" quat="0.707 0 0.707 0"/>
+    </body>
+    <body name="front_object" pos="-2.5 0 0.5">
+      <!-- 立方体 -->
+      <geom name="front_cube"
+            type="box"
+            size="0.5 0.5 0.5"
+            rgba="0.2 0.6 0.8 1.0" />
+
+      <!-- 圆柱体（放在立方体顶部） -->
+      <body name="front_cylinder" pos="0 0 0.5">
+        <geom name="front_cylinder_geom"
+              type="cylinder"
+              size="0.5 0.20"
+              rgba="0.9 0.4 0.1 1.0" />
+      </body>
+    </body>
+
+  <body name="chassis_root" pos="0 0 0.0691">  <!-- 第23行核心修正：确保标签嵌套正确 -->
+      <!-- X轴平移关节 -->
+      <joint name="chassis_x_joint" type="slide" axis="1 0 0" damping="500" frictionloss="100"/>
+      <!-- Y轴平移关节 -->
+      <joint name="chassis_y_joint" type="slide" axis="0 1 0" damping="500" frictionloss="100"/>
+      <joint name="chassis_z_joint" type="slide" axis="0 0 1" damping="500" frictionloss="100"/>
+      <!-- Z轴旋转关节 (绕垂直轴) -->
+      <joint name="chassis_rot_z_joint" type="hinge" axis="0 0 1" damping="200" frictionloss="150"/>
+    <geom type="mesh" mesh="base_link"/>
+    <geom pos="0.252658 0 0.20751" quat="1.11436e-05 -0.240544 -4.49666e-05 -0.970638" type="mesh" mesh="MID_360_link"/>
+    <geom pos="-0.252658 0 0.20751" quat="0.686462 0.169619 -0.169619 -0.686462" type="mesh" mesh="MID_360_link"/>
+    <geom pos="-0.0225 0 0.077" quat="0.5 0.5 0.5 0.5" type="mesh" mesh="Lift_and_lower_link"/>
+    <body name="wheel_right_link" pos="0 0.2518 0" quat="3.27596e-05 3.27564e-05 0.707073 0.707141">
+      <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+      <joint name="wheel_right_joint" pos="0 0 0" axis="0 0 1"/>
+      <geom type="mesh" mesh="wheel_right_link"/>
+    </body>
+    <body name="wheel_left_link" pos="0 -0.2518 0" quat="0.707141 0.707073 0 0">
+      <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+      <joint name="wheel_left_joint" pos="0 0 0" axis="0 0 1"/>
+      <geom type="mesh" mesh="wheel_left_link"/>
+    </body>
+    <body name="Lift_and_lower_1_link" pos="-0.0225 0 0.402" quat="4.81618e-05 3.92219e-09 4.81634e-05 1">
+      <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+      <joint name="Lift_and_lower_1_joint" pos="0 0 0" axis="0 0 1" type="slide" range="0 0.54"/>
+      <geom type="mesh" mesh="Lift_and_lower_1_link"/>
+      <body name="torso_link" pos="0 0 0.075" quat="3.27596e-05 3.27564e-05 -0.707073 -0.707141">
+        <inertial pos="-0.206877 0 0" quat="0.490429 0.490429 0.509391 0.509391" mass="3.6" diaginertia="0.141841 0.116832 0.0340594"/>
+        <joint name="torso_joint" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708"/>
+        <geom type="mesh" mesh="Torso"/>
+        <geom pos="-0.015 0.340315 0.041" quat="0.707107 0.707107 0 0" type="mesh" mesh="arm_base_link"/>
+        <geom pos="-0.015 0.340315 -0.041" quat="3.2758e-05 -3.2758e-05 -0.707107 0.707107" type="mesh" mesh="arm_base_link"/>
+        <body name="head_link" pos="0 0.4045 0" quat="3.2758e-05 -3.2758e-05 0.707107 0.707107">
+          <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+          <joint name="head_joint" pos="0 0 0" axis="0 0 1" range="-1.39626 4.53786"/>
+          <geom type="mesh" mesh="head_link"/>
+          <body name="eye_link" pos="0 0 0.0825" quat="0.707107 -0.707107 0 0">
+            <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+            <joint name="eye_joint" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708"/>
+            <geom type="mesh" mesh="eye_link"/>
+            <camera name="eye_cam1" pos="0 -0.05 -0.05" quat="-0.707 0 0.707 0" mode="fixed" />
+            <camera name="eye_cam2" pos="0 -0.05 0.05" quat="-0.707 0 0.707 0" mode="fixed" />
+          </body>
+        </body>
+        <body name="Larm_base_link_1" pos="-0.015 0.340315 0.12375" quat="0.707107 0 2.26635e-09 -0.707107">
+          <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+          <joint name="Larm_base_joint_1" pos="0 0 0" axis="0 0 1" range="-1.39626 4.53786"/>
+          <geom type="mesh" mesh="link_1"/>
+          <body name="Larm_base_link_2" pos="0 0 0.047" quat="0.707105 0 -0.707108 0">
+            <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+            <joint name="Larm_base_joint_2" pos="0 0 0" axis="0 0 1" range="-1.74533 1.74533"/>
+            <geom type="mesh" mesh="link_2"/>
+            <body name="Larm_base_link_3" pos="0.28326 -0.053746 0" quat="0.707105 0 0 -0.707108">
+              <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+              <joint name="Larm_base_joint_3" pos="0 0 0" axis="0 0 1" range="-1.5708 2.18166"/>
+              <geom type="mesh" mesh="link_3"/>
+              <body name="Larm_base_link_4" pos="0.10213 0.043665 0" quat="0.707105 0 0.707108 0">
+                <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+                <joint name="Larm_base_joint_4" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708"/>
+                <geom type="mesh" mesh="link_4"/>
+                <body name="Larm_base_link_5" pos="0 0 0.1455" quat="0.707105 0 -0.707108 0">
+                  <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+                  <joint name="Larm_base_joint_5" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708"/>
+                  <geom type="mesh" mesh="link_5"/>
+                  <body name="Larm_base_link_6" pos="0.082 0 0" quat="0.707105 0 0.707108 0">
+                    <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="2.4" diaginertia="0.03 0.02 0.016"/>
+                    <joint name="Larm_base_joint_6" pos="0 0 0" axis="0 0 1" range="-2.96706 2.96706"/>
+                    <geom type="mesh" mesh="link_6"/>
+                    <geom pos="0 0 0" quat="4.63268e-05 0 0 1" type="mesh" mesh="Clamp"/>
+                    <camera name="l_cam" pos="0 0.05 -0.05" quat="0 1 0 0" mode="fixed" />
+                    <body name="Lfinger_link" pos="-1.11184e-06 -0.012 0.066" quat="3.27596e-05 3.27564e-05 0.707073 0.707141">
+                      <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+                      <joint name="LFinger_joint" pos="0 0 0" axis="0 0 1" type="slide" range="-0.05 0"/>
+                      <geom type="mesh" mesh="finger"/>
+                    </body>
+                    <body name="Lfinger_1_link" pos="1.11184e-06 0.012 0.066" quat="-0.707073 -0.707141 3.15547e-09 6.5516e-05">
+                      <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+                      <joint name="LFinger_1_joint" pos="0 0 0" axis="0 0 1" type="slide" range="-0.05 0"/>
+                      <geom type="mesh" mesh="finger"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="Rarm_base_link_1" pos="-0.015 0.340315 -0.12375" quat="0 -0.70714 -0.707074 -2.26635e-09">
+          <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+          <joint name="Rarm_base_joint_1" pos="0 0 0" axis="0 0 1" range="-4.53786 1.39626"/>
+          <geom type="mesh" mesh="link_1"/>
+          <body name="Rarm_base_link_2" pos="0 0 0.047" quat="0.707105 0 -0.707108 0">
+            <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+            <joint name="Rarm_base_joint_2" pos="0 0 0" axis="0 0 1" range="-1.74533 1.74533"/>
+            <geom type="mesh" mesh="link_2"/>
+            <body name="Rarm_base_link_3" pos="0.28326 -0.053746 0" quat="0.707105 0 0 -0.707108">
+              <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+              <joint name="Rarm_base_joint_3" pos="0 0 0" axis="0 0 1" range="-1.5708 2.18166"/>
+              <geom type="mesh" mesh="link_3"/>
+              <body name="Rarm_base_link_4" pos="0.10213 0.043665 0" quat="0.707105 0 0.707108 0">
+                <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+                <joint name="Rarm_base_joint_4" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708"/>
+                <geom type="mesh" mesh="link_4"/>
+                <body name="Rarm_base_link_5" pos="0 0 0.1455" quat="0.707105 0 -0.707108 0">
+                  <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+                  <joint name="Rarm_base_joint_5" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708"/>
+                  <geom type="mesh" mesh="link_5"/>
+                  <body name="Rarm_base_link_6" pos="0.082 0 0" quat="0.707105 0 0.707108 0">
+                    <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="2.4" diaginertia="0.03 0.02 0.016"/>
+                    <joint name="Rarm_base_joint_6" pos="0 0 0" axis="0 0 1" range="-2.96706 2.96706"/>
+                    <geom type="mesh" mesh="link_6"/>
+                    <geom type="mesh" mesh="Clamp"/>
+                    <camera name="r_cam" pos="0 0.05 -0.05" quat="0 1 0 0" mode="fixed" />
+                    <body name="Rfinger_link" pos="0 0.012 0.066" quat="0.707141 0.707073 0 0">
+                      <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+                      <joint name="RFinger_joint" pos="0 0 0" axis="0 0 1" type="slide" range="-0.05 0"/>
+                      <geom type="mesh" mesh="finger"/>
+                    </body>
+                    <body name="Rfinger_1_link" pos="0 -0.012 0.066" quat="3.27596e-05 -3.27564e-05 0.707141 0.707073">
+                      <inertial pos="0.02 0.01 0" quat="0.707107 0 0 0.707107" mass="1.2" diaginertia="0.015 0.01 0.008"/>
+                      <joint name="RFinger_1_joint" pos="0 0 0" axis="0 0 1" type="slide" range="-0.05 0"/>
+                      <geom type="mesh" mesh="finger"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    </body>
+    <light pos="0 0 2." dir="0 0 -1" directional="true" />
+    <geom name="floor" class="floor" size="0 0 0.05" />
+  </worldbody>
+</mujoco>

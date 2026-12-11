@@ -1,0 +1,13 @@
+pyzmq==27.1.0
+torch==2.10.0+cu126
+torchcodec==0.10.0+cu126
+torchvision==0.25.0+cu126
+# lerobot
+loguru==0.7.3
+mink==1.1.0
+mujoco==3.5.0
+numpy==1.26.4
+tqdm
+matplotlib==3.10.8
+msgpack==1.1.2
+websockets

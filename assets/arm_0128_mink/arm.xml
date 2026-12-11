@@ -1,0 +1,47 @@
+<mujoco model="1urdf1.0.SLDASM">
+  <compiler angle="radian"/>
+
+  <asset>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="link_1" file="link_1.STL"/>
+    <mesh name="link_2" file="link_2.STL"/>
+    <mesh name="link_3" file="link_3.STL"/>
+    <mesh name="link_4" file="link_4.STL"/>
+    <mesh name="link_5" file="link_5.STL"/>
+    <mesh name="link_6" file="link_6.STL"/>
+  </asset>
+
+  <worldbody>
+    <geom type="mesh" rgba="1 1 1 1" mesh="base_link"/>
+    <body name="link_1" pos="0 0 0.08275">
+      <inertial pos="0.00290464 0.000115999 0.0397916" quat="0.701244 0.71292 0.000769182 -0.000679199" mass="0.27892" diaginertia="0.000174051 0.000154703 0.000137632"/>
+      <joint name="joint_1" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" actuatorfrcrange="-10 10"/>
+      <geom type="mesh" rgba="1 1 1 1" mesh="link_1"/>
+      <body name="link_2" pos="0 0 0.047" quat="0.707105 0 -0.707108 0">
+        <inertial pos="0.160189 -0.0142488 -0.00107163" quat="0.0401677 0.706141 -0.0421305 0.705675" mass="0.19706" diaginertia="0.00032047 0.000295266 7.03803e-05"/>
+        <joint name="joint_2" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" actuatorfrcrange="-10 10"/>
+        <geom type="mesh" rgba="1 1 1 1" mesh="link_2"/>
+        <body name="link_3" pos="0.29218 -0.03766 0" quat="0.707105 0 0 -0.707108">
+          <inertial pos="0.0523044 0.0336299 -0.000889314" quat="-0.181424 0.696792 0.215406 0.659672" mass="0.0899685" diaginertia="9.23758e-05 8.62234e-05 2.56603e-05"/>
+          <joint name="joint_3" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" actuatorfrcrange="-10 10"/>
+          <geom type="mesh" rgba="1 1 1 1" mesh="link_3"/>
+          <body name="link_4" pos="0.258 0.039423 0" quat="0.707105 0 0.707108 0">
+            <inertial pos="-0.000871546 0.00014034 0.10379" quat="0.881831 0.471268 -0.00920369 0.0139888" mass="0.20513" diaginertia="7.49634e-05 6.43371e-05 6.41899e-05"/>
+            <joint name="joint_4" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" actuatorfrcrange="-10 10"/>
+            <geom pos="0 0 -0.147" quat="1 0 0 0" type="mesh" rgba="1 1 1 1" mesh="link_4"/>
+            <body name="link_5" quat="0.707105 0 0.707108 0">
+              <inertial pos="0.0477461 0.000301844 0.00331112" quat="0.704257 0.709941 -0.0023528 -0.000795602" mass="0.104331" diaginertia="4.67728e-05 3.33419e-05 3.14424e-05"/>
+              <joint name="joint_5" pos="0 0 0" axis="0 0 -1" range="-1.5708 1.5708" actuatorfrcrange="-10 10"/>
+              <geom pos="0 0 0" quat="0.000796327 0 1 0" type="mesh" rgba="1 1 1 1" mesh="link_5"/>
+              <body name="link_6" quat="0.707105 0 -0.707108 0">
+                <inertial pos="-5.81502e-08 1.97768e-08 -0.0159496" quat="-0.0792161 0.702683 0.0791912 0.702631" mass="0.0267875" diaginertia="4.13453e-06 3.89062e-06 3.8899e-06"/>
+                <joint name="joint_6" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" actuatorfrcrange="-10 10"/>
+                <geom pos="0 0 0.08" type="mesh" rgba="0.0313726 0.85098 0.588235 1" mesh="link_6"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

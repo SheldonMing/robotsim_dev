@@ -1,0 +1,116 @@
+<mujoco model="1urdf1.0.SLDASM">
+  <default>
+    <default class="robot">
+
+      <!-- 加在这里！！！ -->
+      <joint damping="10" armature="0.01" frictionloss="0.05"/>
+
+      <default class="motor">
+        <joint />
+        <motor />
+      </default>
+
+      <default class="visual">
+        <geom material="visualgeom" contype="0" conaffinity="0" group="2" />
+      </default>
+
+      <default class="collision">
+        <geom material="collision_material" condim="3" contype="0" conaffinity="1" priority="1" group="1" solref="0.005 1" friction="1 0.01 0.01" />
+        <equality solimp="0.99 0.999 1e-05" solref="0.005 1" />
+      </default>
+
+    </default>
+  </default>
+
+
+  <compiler angle="radian" />
+
+  <asset>
+    <material name="steel" rgba="0.0313725490196078 0.850980392156863 0.588235294117647 1" />
+    <material name="default_material" rgba="0.7 0.7 0.7 1" />
+    <material name="collision_material" rgba="1.0 0.28 0.1 0.9" />
+    <mesh name="base_link.STL" file="base_link.STL" />
+    <mesh name="link_1.STL" file="link_1.STL" />
+    <mesh name="link_2.STL" file="link_2.STL" />
+    <mesh name="link_3.STL" file="link_3.STL" />
+    <mesh name="link_4.STL" file="link_4.STL" />
+    <mesh name="link_5.STL" file="link_5.STL" />
+    <mesh name="link_6.STL" file="link_6.STL" />
+    <mesh name="surrend.STL" file="surrend.STL" />
+  </asset>
+
+  <worldbody>
+    <body name="ground_camera_mount" pos="1.5 0 1.0">
+      <!-- 朝向机器人 base_link -->
+        <camera name="ground_cam" pos="0 0 0" quat="0.707 0 0.707 0"/>
+    </body>
+    <geom name="floor" type="plane" size="0 0 1" rgba="0.8 0.9 0.8 1"/>
+    <!-- <body name="ground" pos="0 0 0">
+        <geom type="mesh" mesh="surrend.STL" rgba="0.8 0.8 0.8 1"/>
+    </body> -->
+    <body name="base_link" pos="0.00000000 0.00000000 0.00000000" quat="1 0 0 0" childclass="robot">
+      <!-- <freejoint name="floating_base" /> -->
+      <geom name="base_link_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="base_link.STL" class="collision" />
+      <geom name="base_link_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="base_link.STL" class="visual" />
+      <body name="link_1" pos="0 0 0.08275" quat="1.0 0.0 0.0 0.0">
+        <joint name="joint_1" type="hinge" ref="0.0" class="motor" axis="0 0 1" />
+        <inertial pos="0.00290463618781993 0.000115998958126407 0.0397916311606026" quat="1.0 0.0 0.0 0.0" mass="0.278920406721494" diaginertia="0.00017405075252252 0.000137636850935459 0.000154698347711445" />
+        <geom name="link_1_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link_1.STL" class="collision" />
+        <geom name="link_1_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="link_1.STL" class="visual" />
+        <body name="link_2" pos="0 0 0.047" quat="0.7071054825112363 0.0 -0.7071080798594735 0.0">
+          <joint name="joint_2" type="hinge" ref="0.0" class="motor" axis="0 0 1" />
+          <inertial pos="0.160189421586794 -0.0142487863785948 -0.00107162815161402" quat="1.0 0.0 0.0 0.0" mass="0.197060080821911" diaginertia="7.34164346545987e-05 0.00029223038474643 0.000320469642218221" />
+          <geom name="link_2_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link_2.STL" class="collision" />
+          <geom name="link_2_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="link_2.STL" class="visual" />
+          <body name="link_3" pos="0.28326 -0.053746 0" quat="0.7071054825112363 0.0 0.0 -0.7071080798594735">
+            <joint name="joint_3" type="hinge" ref="0.0" class="motor" axis="0 0 1" />
+            <inertial pos="0.0523044038284518 0.0336299023662018 -0.000889313591285211" quat="1.0 0.0 0.0 0.0" mass="0.0899685023647829" diaginertia="4.33815441740101e-05 6.87800745676087e-05 9.20979148107889e-05" />
+            <geom name="link_3_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link_3.STL" class="collision" />
+            <geom name="link_3_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="link_3.STL" class="visual" />
+            <body name="link_4" pos="0.24763 0.043665 0" quat="0.7071054825112363 0.0 0.7071080798594735 0.0">
+              <joint name="joint_4" type="hinge" ref="0.0" class="motor" axis="0 0 1" />
+              <inertial pos="-0.00087154593439269 0.000140340173779341 0.103789882353547" quat="1.0 0.0 0.0 0.0" mass="0.205130453007774" diaginertia="7.49514484548209e-05 6.42380803664118e-05 6.43008735402526e-05" />
+              <geom name="link_4_collision" pos="0 0 -0.147" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link_4.STL" class="collision" />
+              <geom name="link_4_visual" pos="0 0 -0.147" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="link_4.STL" class="visual" />
+              <body name="link_5" pos="0 0 0" quat="0.7071054825112363 0.0 0.7071080798594735 0.0">
+                <joint name="joint_5" type="hinge" ref="0.0" class="motor" axis="0 0 1" />
+                <inertial pos="0.047746133981823 0.000301844120948191 0.00331112443405402" quat="1.0 0.0 0.0 0.0" mass="0.10433100834147" diaginertia="4.6772463042164e-05 3.14428542567001e-05 3.33418686753612e-05" />
+                <geom name="link_5_collision" pos="0 0 0" quat="0.0007963267107332633 0.0 0.9999996829318346 0.0" type="mesh" mesh="link_5.STL" class="collision" />
+                <geom name="link_5_visual" pos="0 0 0" quat="0.0007963267107332633 0.0 0.9999996829318346 0.0" material="" type="mesh" mesh="link_5.STL" class="visual" />
+                <body name="link_6" pos="0.0 0 0" quat="0.7071054825112363 0.0 -0.7071080798594735 0.0">
+                  <joint name="joint_6" type="hinge" ref="0.0" class="motor" axis="0 0 1" />
+                  <inertial pos="-5.81502333627E-08 1.97768083021188E-08 -0.0159496187371203" quat="1.0 0.0 0.0 0.0" mass="0.0267875257404326" diaginertia="3.88993727870006e-06 3.89058235950834e-06 4.13452722752472e-06" />
+                  <geom name="link_6_collision" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="link_6.STL" class="collision" />
+                  <geom name="link_6_visual" pos="0 0 0.080" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="link_6.STL" class="visual" />
+                  <body name="flange_link" pos="0 0 0.080" quat="1.0 0.0 0.0 0.0" />
+                </body>
+                <body name="wrist_cam_mount" pos="0 0 0.10">
+                    <camera name="wrist_cam" pos="0 0 0" quat="1 0 0 0"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <site name="base_link_site" pos="0 0 0" quat="1 0 0 0" />
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="joint_1_ctrl" joint="joint_1" kp="200" />
+    <position name="joint_2_ctrl" joint="joint_2" kp="200" />
+    <position name="joint_3_ctrl" joint="joint_3" kp="200" />
+    <position name="joint_4_ctrl" joint="joint_4" kp="200" />
+    <position name="joint_5_ctrl" joint="joint_5" kp="200" />
+    <position name="joint_6_ctrl" joint="joint_6" kp="200" />
+</actuator>
+
+  <contact>
+    <exclude body1="base_link" body2="link_1" />
+    <exclude body1="link_1" body2="link_2" />
+    <exclude body1="link_2" body2="link_3" />
+    <exclude body1="link_3" body2="link_4" />
+    <exclude body1="link_4" body2="link_5" />
+    <exclude body1="link_5" body2="link_6" />
+  </contact>
+</mujoco>

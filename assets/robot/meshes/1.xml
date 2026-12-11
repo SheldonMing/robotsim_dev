@@ -1,0 +1,41 @@
+
+links:
+    base_link:
+        mesh: base_link.stl
+        mass: 0
+        inertia: [0.0, 0, 0, 0, 0, 0]
+        com: [0, 0, 0]
+        
+    wheel_right_link:
+        mesh: wheel_right_link.stl
+        mass: 1.2
+        inertia: [0.01, 0, 0, 0.015, 0, 0.008]
+        com: [0.02, 0.01, 0]
+
+    wheel_left_link:
+        mesh: wheel_left_link.stl
+        mass: 1.2
+        inertia: [0.01, 0, 0, 0.015, 0, 0.008]
+        com: [0.02, 0.01, 0]
+
+    Lift_and_drop_link:
+        mesh: Lift_and_drop_link.stl
+        mass: 1.2
+        inertia: [0.01, 0, 0, 0.015, 0, 0.008]
+        com: [0.02, 0.01, 0]    
+    
+joints:
+    wheel_right_joint:
+        parent: base_link
+        child: 
+        type:continuous
+        origin:
+            xyz:[0.2518, 0, 0]
+            rpy:[1.5707,1.5707 , 0]
+    wheel_left_link:
+        parent: base_link
+        child: 
+        type:continuous
+        origin:
+            xyz:[-0.2518, 0, 0]
+            rpy:[1.5707,1.5707 , 0]
